@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+    <title>Weather APP</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <h2>Weather App</h2>
+
+    <input type="text" id="city" placeholder="Enter City">
+
+    <button onclick="getWeather()">Search</button>
+
+    <div id="result" style="display:none"></div>
+
+    <script>
+
+
+        function getWeather() {
+
+            let city =  document.getElementById("city").value.toLowerCase();
+
+            let xhr = new XMLHttpRequest();                   
+
+            xhr.open("GET","data.json",true);
+
+            xhr.onload = function() {                
+
+                    if (xhr.status ===200) {
+
+                        let data = JSON.parse(xhr.responseText);
+
+                        if(data[city]) {
+                            let  w = data[city];
+
+                            document.getElementById("result").innerHTML =
+
+                                `<p>Temp:${w.temp}°C</p>
+                                 <p> Humidity: ${w.humidity}%</p>
+                                 <p> Condition: ${w.condition}</p>`;
+                        }
+                        else {
+                            document.getElementById("result").innerHTML= "City no found";
+                        }
+
+                    }
+
+                };
+
+            xhr.send();
+
+        }
+
+        // function getWeather() {
+
+        //     let city = document.getElementById("city").value.trim().toLowerCase();
+
+        //     fetch("data.json")
+        //         .then(res => res.json())
+        //         .then(data => {
+        //             let resultDiv = document.getElementById("result");
+        //             resultDiv.style.display = "block";
+
+        //             if (data[city]) {
+        //                 let w = data[city];
+        //                 resultDiv.innerHTML = `
+        //                 <p>Temp: ${w.temp}°C</p>
+        //                 <p>Humidity: ${w.humidity}%</p>
+        //                 <p>Condition: ${w.condition}</p>`;
+        //             }
+                    
+        //             else {
+        //                 resultDiv.innerHTML = "City not found";
+        //             }
+        //         })
+        //         .catch(() => {
+        //             document.getElementById("result").innerHTML = "Error fetching data";
+        //         });
+        // }
+
+    </script>
+
+</body>
+
+</html>
